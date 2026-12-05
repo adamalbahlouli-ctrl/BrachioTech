@@ -1,0 +1,446 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9632924057617511"
+         crossorigin="anonymous"></script>
+    <link rel="icon" type="image/png" href="https://pub-883a584e9ef74dd49406555abdddfff2.r2.dev/1000105012.png">
+    <link rel="apple-touch-icon" href="https://pub-883a584e9ef74dd49406555abdddfff2.r2.dev/1000105012.png">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Noxtary - Pricing &amp; Plans</title>
+    <meta name="description" content="Explore Noxtary's Free and Premium subscription plans. Instant access to digital literature, manga, mods, audio, templates, and Scholar resources.">
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@700;900&family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        .pricing-wrapper {
+            width: 100%;
+            max-width: 1040px;
+            margin: 0 auto;
+            padding: 110px 24px 80px;
+            position: relative;
+            z-index: 1;
+            box-sizing: border-box;
+        }
+
+        .pricing-header {
+            text-align: center;
+            margin-bottom: 48px;
+        }
+
+        .pricing-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 6px 16px;
+            border-radius: 50px;
+            font-family: var(--font-title, 'Orbitron', sans-serif);
+            font-size: 0.72rem;
+            font-weight: 700;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+            color: var(--blue-accent, #64b5f6);
+            background: rgba(66, 165, 245, 0.12);
+            border: 1px solid rgba(66, 165, 245, 0.35);
+            margin-bottom: 16px;
+        }
+
+        .pricing-title {
+            font-family: var(--font-title, 'Orbitron', sans-serif);
+            font-size: clamp(1.8rem, 4vw, 2.6rem);
+            font-weight: 900;
+            letter-spacing: 1.5px;
+            color: var(--text-color, #ffffff);
+            margin: 0 0 14px;
+        }
+
+        .pricing-subtitle {
+            font-family: var(--font-body, 'Cairo', sans-serif);
+            font-size: 1rem;
+            color: var(--text-muted, rgba(255, 255, 255, 0.7));
+            max-width: 640px;
+            margin: 0 auto;
+            line-height: 1.7;
+        }
+
+        .pricing-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 24px;
+            align-items: stretch;
+            margin-bottom: 42px;
+        }
+
+        .pricing-card {
+            background: var(--card-bg, rgba(13, 21, 38, 0.85));
+            border: 1px solid rgba(66, 165, 245, 0.2);
+            border-radius: var(--card-radius, 18px);
+            padding: 32px 28px;
+            display: flex;
+            flex-direction: column;
+            gap: 18px;
+            box-shadow: var(--card-shadow, 0 10px 30px rgba(0, 0, 0, 0.35));
+            position: relative;
+            transition: transform 0.25s ease, border-color 0.25s ease;
+        }
+
+        .pricing-card:hover {
+            transform: translateY(-4px);
+            border-color: rgba(66, 165, 245, 0.45);
+        }
+
+        .pricing-card--featured {
+            border: 1.5px solid rgba(224, 64, 251, 0.55);
+            box-shadow: var(--card-shadow, 0 10px 30px rgba(0, 0, 0, 0.35)),
+                        0 0 32px rgba(224, 64, 251, 0.14);
+        }
+
+        .pricing-card--featured:hover {
+            border-color: rgba(224, 64, 251, 0.85);
+        }
+
+        .pricing-plan-tag {
+            display: inline-block;
+            align-self: flex-start;
+            padding: 4px 12px;
+            border-radius: 50px;
+            font-family: var(--font-title, 'Orbitron', sans-serif);
+            font-size: 0.68rem;
+            font-weight: 800;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            background: rgba(66, 165, 245, 0.14);
+            color: var(--blue-accent, #64b5f6);
+            border: 1px solid rgba(66, 165, 245, 0.32);
+        }
+
+        .pricing-card--featured .pricing-plan-tag {
+            background: rgba(224, 64, 251, 0.16);
+            color: #e040fb;
+            border-color: rgba(224, 64, 251, 0.45);
+        }
+
+        .pricing-plan-name {
+            font-family: var(--font-title, 'Orbitron', sans-serif);
+            font-size: 1.35rem;
+            font-weight: 800;
+            color: var(--text-color, #ffffff);
+            margin: 0;
+        }
+
+        .pricing-price-row {
+            display: flex;
+            align-items: baseline;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .pricing-amount {
+            font-family: var(--font-title, 'Orbitron', sans-serif);
+            font-size: 2.1rem;
+            font-weight: 900;
+            color: var(--text-color, #ffffff);
+        }
+
+        .pricing-card--featured .pricing-amount {
+            color: #e040fb;
+        }
+
+        .pricing-period {
+            font-family: var(--font-body, 'Cairo', sans-serif);
+            font-size: 0.9rem;
+            color: var(--text-muted, rgba(255, 255, 255, 0.65));
+        }
+
+        .pricing-desc {
+            font-family: var(--font-body, 'Cairo', sans-serif);
+            font-size: 0.92rem;
+            color: var(--text-muted, rgba(255, 255, 255, 0.72));
+            line-height: 1.6;
+            margin: 0;
+        }
+
+        .pricing-features {
+            list-style: none;
+            padding: 0;
+            margin: 4px 0 auto;
+            display: flex;
+            flex-direction: column;
+            gap: 11px;
+        }
+
+        .pricing-features li {
+            display: flex;
+            align-items: flex-start;
+            gap: 10px;
+            font-family: var(--font-body, 'Cairo', sans-serif);
+            font-size: 0.92rem;
+            color: var(--text-color, #e2e8f0);
+            line-height: 1.5;
+        }
+
+        .pricing-check {
+            color: #22c55e;
+            font-weight: 800;
+            flex-shrink: 0;
+        }
+
+        .pricing-card--featured .pricing-check {
+            color: #e040fb;
+        }
+
+        .pricing-cta {
+            width: 100%;
+            padding: 13px 20px;
+            border-radius: 12px;
+            font-family: var(--font-title, 'Orbitron', sans-serif);
+            font-size: 0.84rem;
+            font-weight: 800;
+            letter-spacing: 0.8px;
+            text-transform: uppercase;
+            text-align: center;
+            text-decoration: none;
+            cursor: pointer;
+            transition: transform 0.2s ease, box-shadow 0.2s ease, opacity 0.2s ease;
+            box-sizing: border-box;
+        }
+
+        .pricing-cta--outline {
+            background: transparent;
+            color: var(--blue-accent, #64b5f6);
+            border: 1.5px solid rgba(66, 165, 245, 0.5);
+        }
+
+        .pricing-cta--outline:hover {
+            background: rgba(66, 165, 245, 0.12);
+            transform: translateY(-1px);
+        }
+
+        .pricing-cta--primary {
+            background: linear-gradient(135deg, #e040fb 0%, #9333ea 100%);
+            color: #ffffff;
+            border: none;
+            box-shadow: 0 6px 22px rgba(224, 64, 251, 0.35);
+        }
+
+        .pricing-cta--primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 28px rgba(224, 64, 251, 0.5);
+        }
+
+        .pricing-note {
+            background: var(--card-bg, rgba(13, 21, 38, 0.72));
+            border: 1px solid rgba(66, 165, 245, 0.18);
+            border-radius: 14px;
+            padding: 20px 24px;
+            text-align: center;
+            font-family: var(--font-body, 'Cairo', sans-serif);
+            font-size: 0.88rem;
+            color: var(--text-muted, rgba(255, 255, 255, 0.72));
+            line-height: 1.7;
+        }
+
+        .pricing-note a {
+            color: var(--blue-accent, #64b5f6);
+            text-decoration: underline;
+        }
+
+        .site-footer {
+            width: 100%;
+            border-top: 1px solid rgba(66, 165, 245, 0.12);
+            padding: 32px 24px;
+            text-align: center;
+            z-index: 1;
+            position: relative;
+            box-sizing: border-box;
+        }
+
+        .footer-links {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 8px 20px;
+            margin-bottom: 16px;
+        }
+
+        .footer-links a {
+            color: var(--text-muted, rgba(255, 255, 255, 0.6));
+            text-decoration: none;
+            font-size: 0.82rem;
+            font-family: var(--font-body, 'Cairo', sans-serif);
+            transition: color 0.25s ease;
+        }
+
+        .footer-links a:hover,
+        .footer-links a.footer-active {
+            color: var(--blue-accent, #64b5f6);
+        }
+
+        .footer-sep {
+            color: rgba(255, 255, 255, 0.18);
+            font-size: 0.75rem;
+        }
+
+        .footer-copy {
+            color: var(--text-muted, rgba(255, 255, 255, 0.6));
+            font-size: 0.78rem;
+            font-family: var(--font-body, 'Cairo', sans-serif);
+        }
+
+        @media (max-width: 760px) {
+            .pricing-grid {
+                grid-template-columns: 1fr;
+            }
+            .pricing-wrapper {
+                padding: 100px 16px 60px;
+            }
+        }
+    </style>
+</head>
+<body class="home-page">
+
+    <!-- ══ NAVBAR ══ -->
+    <nav class="navbar">
+        <div class="nav-left">
+            <a href="index.html" class="back-home" title="Back to Home">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none"
+                     stroke="currentColor" stroke-width="2.5"
+                     stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M19 12H5M12 19l-7-7 7-7"/>
+                </svg>
+            </a>
+            <img src="https://pub-883a584e9ef74dd49406555abdddfff2.r2.dev/1000105012.png" alt="Noxtary Logo" class="mini-logo">
+            <span class="brand-title" style="font-size:1.25rem; letter-spacing:3px;">NOXTARY</span>
+        </div>
+
+        <div style="display: flex; gap: 10px; align-items: center;">
+            <a href="#" class="login-btn" id="loginBtn">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none"
+                     stroke="currentColor" stroke-width="2.5"
+                     stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/>
+                    <circle cx="12" cy="7" r="4"/>
+                </svg>
+                <span data-i18n="login">Login</span>
+            </a>
+        </div>
+    </nav>
+
+    <div id="userDropdown" class="user-dropdown" aria-label="User actions">
+        <button class="user-dropdown-item" id="logoutBtn" type="button">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/>
+                <polyline points="16 17 21 12 16 7"/>
+                <line x1="21" y1="12" x2="9" y2="12"/>
+            </svg>
+            <span data-i18n="logout">تسجيل الخروج / Logout</span>
+        </button>
+    </div>
+
+    <!-- ══ MAIN CONTENT ══ -->
+    <main class="pricing-wrapper">
+        <header class="pricing-header">
+            <span class="pricing-badge" data-i18n="pricing_badge">TRANSPARENT ACCESS</span>
+            <h1 class="pricing-title" data-i18n="pricing_title">Simple, Clear Pricing</h1>
+            <p class="pricing-subtitle" data-i18n="pricing_subtitle">
+                Start exploring Noxtary's free digital library right away, or upgrade to Noxtary Premium for full access to exclusive Manga chapters and subscriber-only releases.
+            </p>
+        </header>
+
+        <section class="pricing-grid" aria-label="Subscription Plans">
+            <!-- Free Plan -->
+            <article class="pricing-card">
+                <span class="pricing-plan-tag" data-i18n="plan_free_tag">FREE ACCESS</span>
+                <h2 class="pricing-plan-name" data-i18n="plan_free_name">Noxtary Explorer</h2>
+                <div class="pricing-price-row">
+                    <span class="pricing-amount">$0</span>
+                    <span class="pricing-period" data-i18n="plan_free_period">Forever free · No card required</span>
+                </div>
+                <p class="pricing-desc" data-i18n="plan_free_desc">
+                    Full access to all free books, articles, mods, audio tracks, templates, and Scholar study modules.
+                </p>
+                <ul class="pricing-features">
+                    <li><span class="pricing-check">✓</span><span data-i18n="plan_free_f1">Unlimited access to free books, articles &amp; Scholar modules</span></li>
+                    <li><span class="pricing-check">✓</span><span data-i18n="plan_free_f2">Free game mods, audio releases &amp; ready-to-use templates</span></li>
+                    <li><span class="pricing-check">✓</span><span data-i18n="plan_free_f3">Inline PDF reader &amp; direct file downloads</span></li>
+                    <li><span class="pricing-check">✓</span><span data-i18n="plan_free_f4">Community ratings &amp; product reviews</span></li>
+                </ul>
+                <a href="index.html" class="pricing-cta pricing-cta--outline" data-i18n="plan_free_cta">Browse Free Library</a>
+            </article>
+
+            <!-- Premium Plan -->
+            <article class="pricing-card pricing-card--featured">
+                <span class="pricing-plan-tag" data-i18n="plan_pro_tag">PREMIUM PASS</span>
+                <h2 class="pricing-plan-name" data-i18n="plan_pro_name">Noxtary Manga Pass</h2>
+                <div class="pricing-price-row">
+                    <span class="pricing-amount" data-i18n="plan_pro_price">Paddle Checkout</span>
+                    <span class="pricing-period" data-i18n="plan_pro_period">Recurring subscription · Local currency &amp; tax shown at checkout</span>
+                </div>
+                <p class="pricing-desc" data-i18n="plan_pro_desc">
+                    Unlock every premium Manga series and subscriber-only chapter with instant activation upon checkout.
+                </p>
+                <ul class="pricing-features">
+                    <li><span class="pricing-check">✓</span><span data-i18n="plan_pro_f1">Full access to all premium Manga chapters (manga-project-2124)</span></li>
+                    <li><span class="pricing-check">✓</span><span data-i18n="plan_pro_f2">Instant online PDF reader &amp; direct chapter downloads</span></li>
+                    <li><span class="pricing-check">✓</span><span data-i18n="plan_pro_f3">All future chapters added to the collection while active</span></li>
+                    <li><span class="pricing-check">✓</span><span data-i18n="plan_pro_f4">Cancel anytime · Handled securely via Paddle.com</span></li>
+                </ul>
+                <button type="button" onclick="handleSubscribeClick()" class="pricing-cta pricing-cta--primary" data-i18n="plan_pro_cta">
+                    ⭐ Subscribe Now
+                </button>
+            </article>
+        </section>
+
+        <div class="pricing-note">
+            <p data-i18n="pricing_billing_note">
+                All payments are securely processed by <strong>Paddle.com</strong>, our Merchant of Record. By subscribing, you agree to our
+                <a href="terms.html">Terms of Service</a>,
+                <a href="privacy.html">Privacy Notice</a>, and
+                <a href="refund.html">Refund Policy</a>.
+                Need help? Contact <a href="mailto:Noxtary.contact@gmail.com">Noxtary.contact@gmail.com</a>.
+            </p>
+        </div>
+    </main>
+
+    <!-- ══ FOOTER ══ -->
+    <footer class="site-footer">
+        <div class="footer-links">
+            <a href="pricing.html" class="footer-active" data-i18n="pricing">Pricing</a>
+            <span class="footer-sep">·</span>
+            <a href="terms.html" data-i18n="terms_of_service">Terms of Service</a>
+            <span class="footer-sep">·</span>
+            <a href="privacy.html" data-i18n="privacy_policy">Privacy Notice</a>
+            <span class="footer-sep">·</span>
+            <a href="refund.html" data-i18n="refund_policy">Refund Policy</a>
+            <span class="footer-sep">·</span>
+            <a href="mailto:Noxtary.contact@gmail.com" data-i18n="contact_us">Contact Us</a>
+        </div>
+        <p class="footer-copy" data-i18n="all_rights_reserved">© 2026 Noxtary. All rights reserved.</p>
+    </footer>
+
+    <!-- Login Modal overlay -->
+    <div class="modal-overlay" id="loginModal">
+        <div class="cyber-modal">
+            <button class="modal-close" id="modalClose">&times;</button>
+            <h2 class="modal-title" data-i18n="login_title">Cyber Authenticate</h2>
+            <button class="cyber-btn" id="googleSignInBtn" type="button" style="display:flex; align-items:center; justify-content:center; gap:10px;">
+                <svg width="18" height="18" viewBox="0 0 24 24">
+                    <path fill="#4285F4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z"/>
+                    <path fill="#34A853" d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z"/>
+                    <path fill="#FBBC05" d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z"/>
+                    <path fill="#EA4335" d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z"/>
+                </svg>
+                <span data-i18n="sign_in_google">Sign in with Google</span>
+            </button>
+            <div class="modal-footer">
+                <span data-i18n="no_account">New operator?</span> <a href="#" data-i18n="contact_admin">Contact admin</a>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <!-- Paddle.js Billing (Live) -->
+    <script src="https://cdn.paddle.com/paddle/v2/paddle.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>

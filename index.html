@@ -1,336 +1,257 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="dark">
+<html lang="en" dir="ltr">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="description" content="BrachioTech — Explore verified digital services. Web development, UI/UX design, AI automations, mobile apps, video production, and custom software." />
-  <meta name="keywords" content="BrachioTech, digital services marketplace, hire developer, UI UX designer, AI automations, video editor" />
-  <meta name="author" content="BrachioTech" />
-  <meta property="og:title" content="BrachioTech — Digital Services Marketplace" />
-  <meta property="og:description" content="Browse verified digital services with transparent deliverables, portfolio samples, and direct specialist chat." />
-  <meta property="og:image" content="https://pub-883a584e9ef74dd49406555abdddfff2.r2.dev/IMG-20260903-WA0000.png" />
-  <title>BrachioTech — Digital Services Marketplace</title>
-  <link rel="icon" href="https://pub-883a584e9ef74dd49406555abdddfff2.r2.dev/IMG-20260903-WA0000.png" type="image/png" />
-  <link rel="stylesheet" href="css/style.css" />
+    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9632924057617511"
+         crossorigin="anonymous"></script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Noxtary - Home</title>
+    <link rel="icon" type="image/png" href="https://pub-883a584e9ef74dd49406555abdddfff2.r2.dev/1000105012.png">
+    <link rel="apple-touch-icon" href="https://pub-883a584e9ef74dd49406555abdddfff2.r2.dev/1000105012.png">
+    <meta property="og:image" content="https://pub-883a584e9ef74dd49406555abdddfff2.r2.dev/1000105012.png">
+    <meta name="twitter:card" content="summary">
+    <script type="application/ld+json">
+    {"@context":"https://schema.org","@type":"Organization","name":"Noxtary","logo":"https://pub-883a584e9ef74dd49406555abdddfff2.r2.dev/1000105012.png"}
+    </script>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@700;900&family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
 
-  <!-- Google AdSense -->
-  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9632924057617511"
-       crossorigin="anonymous"></script>
+    <!-- Supabase JS & Welcome Gate Check -->
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script>
+    (function checkWelcomeGate() {
+        const hasLoggedInBefore = localStorage.getItem('noxtary_has_logged_in') === 'true';
 
-  <!-- Import map for Supabase client -->
-  <script type="importmap">
-  {
-    "imports": {
-      "@supabase/supabase-js": "https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm"
-    }
-  }
-  </script>
+        if (!hasLoggedInBefore) {
+            // Prevent content flash for new visitors
+            document.documentElement.style.display = 'none';
+            const SUPABASE_URL   = 'https://sbwfrigdhivipmmkzgag.supabase.co';
+            const SUPABASE_ANON  = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InNid2ZyaWdkaGl2aXBtbWt6Z2FnIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzkyNzEzNzIsImV4cCI6MjA5NDg0NzM3Mn0.tKhZOKyOjBZkyh6lJ22A77xd2TPjns3vtNaM1W5pPO8';
+            const client = window.supabase ? window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON) : null;
+
+            if (client) {
+                client.auth.getSession().then(({ data: { session } }) => {
+                    if (session && session.user) {
+                        localStorage.setItem('noxtary_has_logged_in', 'true');
+                        document.documentElement.style.display = '';
+                    } else {
+                        window.location.replace('/welcome.html');
+                    }
+                }).catch(() => {
+                    window.location.replace('/welcome.html');
+                });
+            } else {
+                window.location.replace('/welcome.html');
+            }
+        }
+    })();
+    </script>
+
+    <style>
+        /* ── Footer Styles ── */
+        .site-footer {
+            width: 100%;
+            border-top: 1px solid rgba(66, 165, 245, 0.12);
+            padding: 32px 24px;
+            text-align: center;
+            z-index: 1;
+            position: relative;
+            margin-top: 40px;
+            box-sizing: border-box;
+        }
+
+        .footer-links {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 8px 10px;
+            margin-bottom: 16px;
+        }
+
+        .footer-links a {
+            color: var(--text-muted, rgba(255, 255, 255, 0.55));
+            text-decoration: none;
+            font-size: 0.82rem;
+            font-family: var(--font-body, 'Cairo', sans-serif);
+            transition: color 0.25s ease, border-color 0.25s ease, background 0.25s ease;
+            padding: 5px 13px;
+            border-radius: 20px;
+            border: 1px solid rgba(66,165,245,0.18);
+            display: inline-block;
+        }
+        .footer-links a:hover {
+            color: var(--blue-accent, #64b5f6);
+            border-color: var(--blue-accent, #64b5f6);
+            background: rgba(66,165,245,0.06);
+        }
+        body.theme-neo-light .footer-links a {
+            color: #374151;
+            border-color: rgba(0,0,0,0.12);
+        }
+        body.theme-neo-light .footer-links a:hover {
+            color: #1d4ed8;
+            border-color: #1d4ed8;
+            background: rgba(37,99,235,0.05);
+        }
+        body.theme-neo-light .footer-copy {
+            color: #6b7280;
+        }
+
+        .footer-copy {
+            color: var(--text-muted, rgba(255, 255, 255, 0.55));
+            font-size: 0.78rem;
+            font-family: var(--font-body, 'Cairo', sans-serif);
+        }
+    </style>
 </head>
-<body>
 
-<!-- ==========================================
-     GLOBAL NAVIGATION
-     ========================================== -->
-<nav class="navbar" id="navbar" role="navigation" aria-label="Main navigation">
-  <div class="container">
-    <a href="index.html" class="nav-logo" aria-label="BrachioTech Marketplace">
-      <img src="https://pub-883a584e9ef74dd49406555abdddfff2.r2.dev/IMG-20260903-WA0000.png"
-           alt="BrachioTech Logo"
-           width="40" height="40"
-           loading="eager" />
-      <span class="nav-logo-text">BrachioTech</span>
-    </a>
+<body class="home-page">
 
-    <ul class="nav-links" role="list">
-      <li><a href="index.html"           class="nav-link active" id="nav-home">Home</a></li>
-      <li><a href="service-request.html" class="nav-link" id="nav-custom">Service Request</a></li>
-      <li><a href="about.html"           class="nav-link" id="nav-about">About</a></li>
-      <li><a href="how-it-works.html"    class="nav-link" id="nav-how">How It Works</a></li>
-    </ul>
+    <!-- ══ NAVBAR ══ -->
+    <nav class="navbar">
+        <div class="nav-left">
+            <a href="/" class="back-home" title="Home">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none"
+                     stroke="currentColor" stroke-width="2.5"
+                     stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M19 12H5M12 19l-7-7 7-7"/>
+                </svg>
+            </a>
+            <img src="https://pub-883a584e9ef74dd49406555abdddfff2.r2.dev/1000105012.png" alt="Noxtary Logo" class="mini-logo">
+        </div>
 
-    <div class="nav-actions">
-      <!-- Auth Container (Desktop) -->
-      <div class="auth-container" id="nav-auth-container">
-        <button type="button" class="btn btn-outline btn-sm auth-login-btn" id="google-login-btn" aria-label="Sign in with Google">
-          <svg class="google-icon" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true">
-            <path fill="#4285F4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z"/>
-            <path fill="#34A853" d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z"/>
-            <path fill="#FBBC05" d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.06H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.94l2.85-2.22.81-.63z"/>
-            <path fill="#EA4335" d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.06l3.66 2.84c.87-2.6 3.3-4.52 6.16-4.52z"/>
-          </svg>
-          <span>Sign In</span>
-        </button>
-
-        <div class="auth-user-menu" style="display: none;">
-          <a href="upload.html" class="auth-admin-link btn btn-outline btn-sm" style="display: none;" title="Admin Dashboard">
-            ⚙️ Admin
-          </a>
-          <div class="auth-user-badge">
-            <img class="auth-user-avatar" src="" alt="User" width="28" height="28" />
-            <span class="auth-user-name">User</span>
-          </div>
-          <button type="button" class="btn btn-outline btn-sm auth-logout-btn" title="Sign Out">
-            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-              <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/>
-              <polyline points="16 17 21 12 16 7"/>
-              <line x1="21" y1="12" x2="9" y2="12"/>
+        <div class="search-container">
+            <input type="text" id="searchInput" placeholder="Search apps, mods, books, scholar..." data-i18n-placeholder="search_placeholder">
+            <svg class="search-icon" width="16" height="16" viewBox="0 0 24 24"
+                 fill="none" stroke="currentColor" stroke-width="2.5">
+                <circle cx="11" cy="11" r="8"/>
+                <line x1="21" y1="21" x2="16.65" y2="16.65"/>
             </svg>
-            <span>Logout</span>
-          </button>
         </div>
-      </div>
 
-      <button class="hamburger" id="hamburger" aria-label="Toggle menu" aria-expanded="false" aria-controls="nav-drawer">
-        <span></span><span></span><span></span>
-      </button>
-    </div>
-  </div>
-</nav>
+        <div style="display: flex; gap: 10px; align-items: center;">
+            <!-- AI Studio Link -->
+            <a href="ai-studio.html"
+               style="display:inline-flex;align-items:center;gap:6px;
+                      background:rgba(21,101,192,0.22);color:var(--blue-accent);
+                      border:1px solid rgba(66,165,245,0.4);padding:8px 14px;
+                      border-radius:50px;font-family:var(--font-title,'Orbitron',sans-serif);
+                      font-size:0.72rem;font-weight:700;letter-spacing:1px;
+                      text-decoration:none;text-transform:uppercase;
+                      white-space:nowrap;flex-shrink:0;transition:all 0.3s ease;">
+                🧠 AI Studio
+            </a>
 
-<!-- Mobile Drawer -->
-<div class="nav-drawer" id="nav-drawer" aria-label="Mobile navigation">
-  <a href="index.html"           class="nav-link active" id="drawer-home">Home</a>
-  <a href="service-request.html" class="nav-link" id="drawer-custom">Service Request</a>
-  <a href="about.html"           class="nav-link" id="drawer-about">About</a>
-  <a href="how-it-works.html"    class="nav-link" id="drawer-how">How It Works</a>
 
-  <div class="drawer-auth-box" style="padding-top: 14px; border-top: 1px solid var(--border-subtle); margin-top: 8px;">
-    <div class="auth-container" id="drawer-auth-container">
-      <button type="button" class="btn btn-outline btn-sm auth-login-btn" style="width:100%; justify-content:center;">
-        <svg class="google-icon" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true">
-          <path fill="#4285F4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z"/>
-          <path fill="#34A853" d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z"/>
-          <path fill="#FBBC05" d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.06H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.94l2.85-2.22.81-.63z"/>
-          <path fill="#EA4335" d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.06l3.66 2.84c.87-2.6 3.3-4.52 6.16-4.52z"/>
-        </svg>
-        <span>Sign in with Google</span>
-      </button>
-      <div class="auth-user-menu" style="display: none; flex-direction: column; gap: 10px; width: 100%;">
-        <div class="auth-user-badge" style="width: 100%; justify-content: flex-start;">
-          <img class="auth-user-avatar" src="" alt="User" width="28" height="28" />
-          <span class="auth-user-name">User</span>
+            <a href="#" class="login-btn" id="loginBtn">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none"
+                     stroke="currentColor" stroke-width="2.5"
+                     stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/>
+                    <circle cx="12" cy="7" r="4"/>
+                </svg>
+                <span data-i18n="login">Login</span>
+            </a>
         </div>
-        <a href="upload.html" class="auth-admin-link btn btn-outline btn-sm" style="display: none; width: 100%; justify-content: center;">
-          ⚙️ Admin Panel
-        </a>
-        <button type="button" class="btn btn-outline btn-sm auth-logout-btn" style="width: 100%; justify-content: center;">
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-            <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/>
-            <polyline points="16 17 21 12 16 7"/>
-            <line x1="21" y1="12" x2="9" y2="12"/>
-          </svg>
-          <span>Sign Out</span>
-        </button>
-      </div>
-    </div>
-  </div>
-</div>
+    </nav>
 
-<!-- ==========================================
-     MARKETPLACE HEADER & SEARCH SECTION
-     ========================================== -->
-<main id="marketplace-main" style="padding-top: calc(var(--nav-height) + 24px);">
-  <section class="marketplace-page-hero">
-    <div class="container" style="text-align: center;">
-      <div class="hero-badge" style="display: inline-flex; margin-bottom: 14px;">
-        <span class="hero-badge-dot"></span> Verified Digital Marketplace
-      </div>
-      <h1 class="page-main-title" style="font-size: clamp(2rem, 4vw, 2.75rem); font-weight: 800; margin-bottom: 12px;">
-        Explore Verified <span class="gradient-text">Digital Services</span>
-      </h1>
-      <p style="color: var(--text-secondary); max-width: 680px; margin: 0 auto 28px; font-size: 1.05rem;">
-        Discover specialized talent across 10 core digital disciplines. Every service features verified deliverables, direct specialist communication, and reliable turnaround.
-      </p>
-
-      <!-- Live Search Box -->
-      <div class="hero-search-container" style="margin: 0 auto 20px;">
-        <div class="hero-search-box">
-          <span class="hero-search-icon">
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
-              <circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/>
+    <div id="userDropdown" class="user-dropdown" aria-label="User actions">
+        <button class="user-dropdown-item" id="logoutBtn" type="button">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/>
+                <polyline points="16 17 21 12 16 7"/>
+                <line x1="21" y1="12" x2="9" y2="12"/>
             </svg>
-          </span>
-          <input
-            type="text"
-            id="hero-search-input"
-            class="hero-search-input"
-            placeholder="Search web apps, UI/UX, AI chatbots, video editing..."
-            aria-label="Search digital services"
-          />
-          <button type="button" id="hero-search-btn" class="btn btn-primary hero-search-btn">
-            Search
-          </button>
+            <span data-i18n="logout">تسجيل الخروج / Logout</span>
+        </button>
+    </div>
+
+    <!-- ══ MAIN CONTENT ══ -->
+    <div class="content-wrapper">
+        <!-- Tabs -->
+        <div class="tabs-container">
+            <button class="tab-btn active" data-filter="all" data-i18n="tab_all">All</button>
+            <button class="tab-btn" data-filter="books_articles" data-i18n="tab_books_articles">Reading</button>
+            <button class="tab-btn" data-filter="mods" data-i18n="tab_mods">Mods</button>
+            <button class="tab-btn" data-filter="audio" data-i18n="tab_audio">Audio</button>
+            <button class="tab-btn" data-filter="templates" data-i18n="tab_templates">Templates</button>
+            <button class="tab-btn" data-filter="scholar" data-i18n="tab_scholar">Scholar</button>
         </div>
-      </div>
+
+        <!-- Cards Grid — populated by script.js renderItems() -->
+        <div class="items-grid" id="itemsGrid"></div>
     </div>
-  </section>
 
-  <!-- ==========================================
-       CATEGORY NAVIGATION (STREAMLINED HORIZONTAL STRIP)
-       ========================================== -->
-  <div id="categories" class="marketplace-categories-bar-wrap" aria-label="Categories">
-    <div class="category-scroll-container">
-      <button type="button" class="category-arrow-btn category-arrow-left" id="category-scroll-left" aria-label="Scroll left">
-        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M15 18l-6-6 6-6"/></svg>
-      </button>
-      <div class="category-scroll-strip" id="category-scroll-strip">
-        <button type="button" class="category-strip-btn active" data-category="All">
-          <span class="category-strip-icon">✨</span>
-          <span>All Services</span>
-        </button>
-        <button type="button" class="category-strip-btn" data-category="Web &amp; Software Development">
-          <span class="category-strip-icon">🌐</span>
-          <span>Web &amp; Software</span>
-        </button>
-        <button type="button" class="category-strip-btn" data-category="Graphic Design &amp; UI/UX">
-          <span class="category-strip-icon">🎨</span>
-          <span>UI/UX &amp; Design</span>
-        </button>
-        <button type="button" class="category-strip-btn" data-category="AI &amp; Automation">
-          <span class="category-strip-icon">🤖</span>
-          <span>AI &amp; Automation</span>
-        </button>
-        <button type="button" class="category-strip-btn" data-category="Mobile Apps &amp; Games">
-          <span class="category-strip-icon">📱</span>
-          <span>Mobile Apps</span>
-        </button>
-        <button type="button" class="category-strip-btn" data-category="Video Editing &amp; Animation">
-          <span class="category-strip-icon">🎬</span>
-          <span>Video &amp; Animation</span>
-        </button>
-        <button type="button" class="category-strip-btn" data-category="Writing &amp; Translation">
-          <span class="category-strip-icon">✍️</span>
-          <span>Writing &amp; Translation</span>
-        </button>
-        <button type="button" class="category-strip-btn" data-category="Digital Marketing &amp; Social Media">
-          <span class="category-strip-icon">📈</span>
-          <span>Marketing &amp; Social</span>
-        </button>
-        <button type="button" class="category-strip-btn" data-category="Audio &amp; Music">
-          <span class="category-strip-icon">🎵</span>
-          <span>Audio &amp; Music</span>
-        </button>
-        <button type="button" class="category-strip-btn" data-category="Business &amp; Data">
-          <span class="category-strip-icon">📊</span>
-          <span>Business &amp; Data</span>
-        </button>
-        <button type="button" class="category-strip-btn" data-category="Photography &amp; Image Editing">
-          <span class="category-strip-icon">📸</span>
-          <span>Photography</span>
-        </button>
-      </div>
-      <button type="button" class="category-arrow-btn category-arrow-right" id="category-scroll-right" aria-label="Scroll right">
-        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M9 18l6-6-6-6"/></svg>
-      </button>
-    </div>
-  </div>
 
-  <!-- ==========================================
-       SERVICES LISTING GRID
-       ========================================== -->
-  <section class="section" style="padding-top: 10px; padding-bottom: 80px;" aria-label="Services list">
-    <div class="container">
-      <div class="marketplace-filter-wrap" style="justify-content: space-between; margin-bottom: 24px;">
-        <span style="font-weight: 600; font-size: 0.95rem; color: var(--text-primary);">Service Listings</span>
-        <span class="marketplace-results-count" id="marketplace-results-count">Loading services...</span>
-      </div>
-
-      <!-- Dynamic Supabase-Powered Services Grid -->
-      <div class="marketplace-grid" id="marketplace-services-grid">
-        <!-- Injected by js/marketplace.js -->
-      </div>
-    </div>
-  </section>
-</main>
-
-<!-- ==========================================
-     GLOBAL FOOTER
-     ========================================== -->
-<footer role="contentinfo">
-  <div class="container">
-    <div class="footer-main">
-      <div class="footer-brand">
-        <img src="https://pub-883a584e9ef74dd49406555abdddfff2.r2.dev/IMG-20260903-WA0000.png"
-             alt="BrachioTech Logo"
-             class="footer-logo"
-             width="36" height="36"
-             loading="lazy" />
-        <div>
-          <span class="footer-brand-name">BrachioTech</span>
-          <div class="footer-tagline">Digital Services Marketplace</div>
+    <!-- ══ FOOTER ══ -->
+    <footer class="site-footer">
+        <div class="footer-links">
+            <a href="pricing.html" data-i18n="pricing">Pricing</a>
+            <a href="terms.html" data-i18n="terms_of_service">Terms of Service</a>
+            <a href="privacy.html" data-i18n="privacy_policy">Privacy Notice</a>
+            <a href="refund.html" data-i18n="refund_policy">Refund Policy</a>
+            <a href="mailto:Noxtary.contact@gmail.com" data-i18n="contact_us">Contact Us</a>
         </div>
-      </div>
+        <p class="footer-copy" data-i18n="all_rights_reserved">© 2026 Noxtary. All rights reserved.</p>
+        <p class="footer-copy" style="margin-top:6px;">Founded by <a href="https://elbahlouli.noxtary.com/" style="color:var(--blue-accent,#64b5f6);text-decoration:none;transition:opacity 0.2s;" onmouseover="this.style.opacity='0.8'" onmouseout="this.style.opacity='1'">Adam El Bahlouli</a></p>
+    </footer>
 
-      <nav class="footer-nav" aria-label="Footer navigation">
-        <a href="index.html">Home</a>
-        <a href="service-request.html">Service Request</a>
-        <a href="about.html">About</a>
-        <a href="how-it-works.html">How It Works</a>
-        <a href="admin-login.html" style="color: var(--accent-primary);">Admin Portal ↗</a>
-      </nav>
+    <!-- Login Modal overlay -->
+    <div class="modal-overlay" id="loginModal">
+        <div class="cyber-modal">
+            <button class="modal-close" id="modalClose">&times;</button>
+            <h2 class="modal-title" data-i18n="login_title">Cyber Authenticate</h2>
+            <button class="cyber-btn" id="googleSignInBtn" type="button" style="display:flex; align-items:center; justify-content:center; gap:10px;">
+                <svg width="18" height="18" viewBox="0 0 24 24">
+                    <path fill="#4285F4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z"/>
+                    <path fill="#34A853" d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z"/>
+                    <path fill="#FBBC05" d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z"/>
+                    <path fill="#EA4335" d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z"/>
+                </svg>
+                <span data-i18n="sign_in_google">Sign in with Google</span>
+            </button>
+            <div class="modal-footer">
+                <span data-i18n="no_account">New operator?</span> <a href="#" data-i18n="contact_admin">Contact admin</a>
+            </div>
+        </div>
     </div>
 
-    <div class="footer-divider"></div>
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <!-- Paddle.js Billing (Live) -->
+    <script src="https://cdn.paddle.com/paddle/v2/paddle.js"></script>
+    <script src="script.js"></script>
 
-    <div class="footer-bottom">
-      <span class="footer-copy">© 2026 BrachioTech. All rights reserved.</span>
-      <p>Created by <a href="https://elbahlouli.noxtary.com/">Adam El Bahlouli</a>, Web Developer & Founder</p>
-      <a href="https://noxtary.vercel.app/"
-         target="_blank" rel="noopener noreferrer"
-         class="footer-powered" aria-label="Visit Noxtary">
-        Powered by
-        <img src="https://i.postimg.cc/P5BdcqZL/1000105011.png"
-             alt="Noxtary Logo"
-             width="22" height="22"
-             loading="lazy" />
-        Noxtary
-      </a>
+    <!-- ══ AD GATE MODALS ══ -->
+    <div class="modal-overlay" id="adGateModal">
+        <div class="cyber-modal">
+            <button class="modal-close" id="adGateModalClose">&times;</button>
+            <h2 class="modal-title">We need your support 🙏</h2>
+            <p style="opacity:0.85; line-height:1.6; margin:16px 0;">
+                Noxtary relies heavily on ads to stay online and keep offering free content.
+                We're sorry for the interruption — watching a short ad helps us keep this platform running for everyone.
+            </p>
+            <button id="adGateWatchBtn" class="cyber-btn" style="width:100%; margin-bottom:10px;">📺 Watch Ad to Continue</button>
+            <button id="adGatePremiumBtn" class="cyber-btn" style="width:100%; background:transparent; border:1px solid var(--blue-accent);">⭐ Subscribe to Noxtary Premium</button>
+        </div>
     </div>
-  </div>
-</footer>
 
-<!-- ==========================================
-     FIRST-VISIT WELCOME INTRO MODAL
-     (shown once per browser — localStorage gated)
-     ========================================== -->
-<div class="intro-modal-backdrop" id="intro-modal-overlay" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="intro-modal-title">
-  <div class="intro-modal-card">
-    <button type="button" class="intro-modal-close" id="intro-modal-close" aria-label="Close modal">×</button>
-    <div class="intro-modal-logo-wrap">
-      <img src="https://pub-883a584e9ef74dd49406555abdddfff2.r2.dev/IMG-20260903-WA0000.png"
-           alt="BrachioTech Logo"
-           class="intro-modal-logo"
-           width="64" height="64" />
+    <div class="modal-overlay" id="adPlayerModal">
+        <div class="cyber-modal">
+            <h2 class="modal-title">Playing ad...</h2>
+            <div id="adPlaceholderBox" style="background:#000; height:250px; display:flex; align-items:center; justify-content:center; border-radius:10px; margin:16px 0; color:#666; font-family:'Orbitron',sans-serif; font-size:0.8rem; letter-spacing:2px;">
+                [ AD PLACEHOLDER — AdSense slot goes here later ]
+            </div>
+            <button id="adContinueBtn" class="cyber-btn" style="width:100%;" disabled>Continue in <span id="adCountdown">15</span>s</button>
+        </div>
     </div>
-    <div class="hero-badge" style="margin-bottom: 14px; display: inline-flex;">
-      <span class="hero-badge-dot"></span> Welcome to BrachioTech
+
+    <div class="modal-overlay" id="premiumSoonModal">
+        <div class="cyber-modal" style="text-align:center;">
+            <button class="modal-close" id="premiumSoonModalClose">&times;</button>
+            <h2 class="modal-title">Coming Soon 🚀</h2>
+            <p style="opacity:0.85; line-height:1.6;">Noxtary Premium is launching soon. Stay tuned!</p>
+        </div>
     </div>
-    <h2 class="intro-modal-title" id="intro-modal-title">
-      Find World-Class <span class="gradient-text">Digital Services</span>
-    </h2>
-    <p class="intro-modal-text">
-      A curated marketplace connecting clients with verified digital specialists. Web engineering, UI/UX design, AI automations, video production, and more — all in one place.
-    </p>
-    <div class="intro-modal-features">
-      <div class="intro-feature-pill">🛡️ Verified Deliverables</div>
-      <div class="intro-feature-pill">⚡ Direct Specialist Chat</div>
-      <div class="intro-feature-pill">🚀 Fast Turnaround</div>
-      <div class="intro-feature-pill">🌐 10 Digital Disciplines</div>
-    </div>
-    <button type="button" class="intro-modal-btn" id="intro-modal-started-btn">
-      Explore Services →
-    </button>
-  </div>
-</div>
-
-<div class="toast-container" id="toast-container" aria-live="polite"></div>
-
-<!-- Scripts -->
-<script src="js/theme.js"></script>
-<script src="js/main.js" defer></script>
-<script type="module" src="js/auth.js"></script>
-<script type="module" src="js/announcements.js"></script>
-<script type="module" src="js/marketplace.js"></script>
-
 </body>
 </html>
